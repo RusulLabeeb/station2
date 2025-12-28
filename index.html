@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel App UI</title>
+    <script src="https://cdn.marmot-cloud.com/npm/hylid-bridge/2.10.0/index.js"></script>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+    <div class="mobile-frame">
+        <div class="app-content">
+            <header class="top-bar">
+                <div class="user-profile">
+                    <div class="avatar">⛽</div>
+                    <div class="user-info">
+                        <h1>Fuel Station</h1>
+                        <span class="date-badge">12/22/2025</span>
+                    </div>
+                </div>
+                <button id="theme-toggle"
+                    style="background:none; border:none; font-size:20px; cursor:pointer;">🌙</button>
+            </header>
+
+            <section class="circles-row">
+                <div class="stat-circle">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" id="liters-circle"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="circle-content">
+                        <small>LITERS</small>
+                        <strong id="liters-val">0.0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-circle revenue">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" id="revenue-circle"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="circle-content">
+                        <small>REVENUE</small>
+                        <strong id="revenue-val">0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <div class="auth-container">
+                <button class="auth-btn login-btn" onclick="authenticate()">Login to SuperQi</button>
+                <button class="auth-btn copy-btn" onclick="copyAuthCode()">Copy Code</button>
+                <button class="scan-btn" id="scan-qr-btn" onclick="Scan()">Scan QR Code</button>
+            </div>
+            <p class="auth-text">Auth Code: <span id="authCode">---</span></p>
+            <section id="payment-section"
+                style="display: none; margin-top: 20px; text-align: center; background: rgba(255,115,22,0.1); padding: 15px; border-radius: 15px;">
+
+                <div class="bill-info">
+                    <button id="pay-btn" class="main-add-btn"
+                    style="background:#10b981; box-shadow: 0 10px 25px rgba(16,185,129,0.3);" onclick="pay()">Pay
+                    Now ✅</button>
+                    <p>Stay Duration: <span id="stay-duration">0</span>Hours </p>
+                    <p>Amount Due: <span id="amount">0</span> Dinar</p>
+                </div>
+               
+            </section>
+
+            <section class="history-list">
+                <h3>Today's Activity</h3>
+                <div class="scroll-box" id="scroll-box">
+                </div>
+            </section>
+        </div>
+
+        <button class="main-add-btn" onclick="addTransaction()">
+            <span class="plus-box">+</span>
+            New Sale
+        </button>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
